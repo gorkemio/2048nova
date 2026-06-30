@@ -1,0 +1,150 @@
+:root {
+  /* Typography */
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Transitions */
+  --transition-normal: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-tile: 200ms cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Constants for tile dimensions */
+  --board-width: 480px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --board-width: 580px;
+  }
+}
+
+.theme-dark {
+  /* Base Colors */
+  --bg-app: hsl(240, 10%, 3%);
+  --bg-card: hsl(240, 6%, 12%);
+  --bg-board: hsl(240, 6%, 7%);
+  --bg-cell: hsl(240, 6%, 10%);
+  --border-color: rgba(255, 255, 255, 0.06);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  
+  /* Text Colors */
+  --text-primary: hsl(0, 0%, 98%);
+  --text-secondary: hsl(240, 5%, 70%);
+  --text-muted: hsl(240, 5%, 50%);
+  
+  /* Premium Glass effect */
+  --glass-bg: rgba(20, 20, 25, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+
+  /* Button styles */
+  --btn-bg: hsl(240, 6%, 18%);
+  --btn-hover: hsl(240, 6%, 22%);
+  --btn-active: hsl(240, 6%, 14%);
+  --btn-text: var(--text-primary);
+  
+  /* Tile Styles (Dark Mode) */
+  --tile-2-bg: hsl(240, 6%, 22%);
+  --tile-2-color: hsl(0, 0%, 98%);
+  
+  --tile-4-bg: hsl(240, 6%, 30%);
+  --tile-4-color: hsl(0, 0%, 98%);
+  
+  --tile-8-bg: hsl(28, 85%, 45%); /* Coral Orange, AA compliant */
+  --tile-8-color: hsl(0, 0%, 98%);
+  
+  --tile-16-bg: hsl(12, 80%, 38%); /* Deep Rust/Red-Orange, AA compliant */
+  --tile-16-color: hsl(0, 0%, 98%);
+  
+  --tile-32-bg: hsl(5, 70%, 46%); /* Crimson Red, AA compliant */
+  --tile-32-color: hsl(0, 0%, 98%);
+  
+  --tile-64-bg: hsl(355, 70%, 44%); /* Red-pink, AA compliant */
+  --tile-64-color: hsl(0, 0%, 98%);
+  
+  --tile-128-bg: hsl(45, 75%, 38%); /* Gold, AA compliant */
+  --tile-128-color: hsl(0, 0%, 98%);
+  
+  --tile-256-bg: hsl(45, 80%, 34%); /* Rich Gold, AA compliant */
+  --tile-256-color: hsl(0, 0%, 98%);
+  
+  --tile-512-bg: hsl(45, 90%, 30%);
+  --tile-512-color: hsl(0, 0%, 98%);
+  
+  --tile-1024-bg: hsl(270, 60%, 44%); /* Purple, AA compliant */
+  --tile-1024-color: hsl(0, 0%, 98%);
+  
+  --tile-2048-bg: linear-gradient(135deg, hsl(260, 85%, 50%) 0%, hsl(290, 85%, 45%) 100%);
+  --tile-2048-color: hsl(0, 0%, 98%);
+  
+  --tile-super-bg: linear-gradient(135deg, hsl(325, 85%, 45%) 0%, hsl(260, 85%, 45%) 100%);
+  --tile-super-color: hsl(0, 0%, 98%);
+}
+
+.theme-light {
+  /* Base Colors */
+  --bg-app: hsl(240, 15%, 97%);
+  --bg-card: hsl(0, 0%, 100%);
+  --bg-board: hsl(240, 10%, 92%);
+  --bg-cell: hsl(240, 10%, 88%);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --shadow-color: rgba(0, 0, 0, 0.06);
+  
+  /* Text Colors */
+  --text-primary: hsl(240, 10%, 12%);
+  --text-secondary: hsl(240, 5%, 40%);
+  --text-muted: hsl(240, 5%, 55%);
+  
+  /* Premium Glass effect */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06);
+
+  /* Button styles */
+  --btn-bg: hsl(240, 10%, 90%);
+  --btn-hover: hsl(240, 10%, 86%);
+  --btn-active: hsl(240, 10%, 80%);
+  --btn-text: var(--text-primary);
+  
+  /* Tile Styles (Light Mode) */
+  --tile-2-bg: hsl(240, 10%, 85%);
+  --tile-2-color: hsl(240, 10%, 15%);
+  
+  --tile-4-bg: hsl(240, 10%, 80%);
+  --tile-4-color: hsl(240, 10%, 15%);
+  
+  --tile-8-bg: hsl(28, 85%, 45%);
+  --tile-8-color: hsl(0, 0%, 98%);
+  
+  --tile-16-bg: hsl(12, 80%, 38%);
+  --tile-16-color: hsl(0, 0%, 98%);
+  
+  --tile-32-bg: hsl(5, 75%, 45%);
+  --tile-32-color: hsl(0, 0%, 98%);
+  
+  --tile-64-bg: hsl(355, 75%, 42%);
+  --tile-64-color: hsl(0, 0%, 98%);
+  
+  --tile-128-bg: hsl(45, 80%, 35%);
+  --tile-128-color: hsl(0, 0%, 98%);
+  
+  --tile-256-bg: hsl(45, 85%, 32%);
+  --tile-256-color: hsl(0, 0%, 98%);
+  
+  --tile-512-bg: hsl(45, 95%, 28%);
+  --tile-512-color: hsl(0, 0%, 98%);
+  
+  --tile-1024-bg: hsl(270, 65%, 42%);
+  --tile-1024-color: hsl(0, 0%, 98%);
+  
+  --tile-2048-bg: linear-gradient(135deg, hsl(280, 80%, 38%) 0%, hsl(310, 80%, 38%) 100%);
+  --tile-2048-color: hsl(0, 0%, 98%);
+  
+  --tile-super-bg: linear-gradient(135deg, hsl(325, 85%, 32%) 0%, hsl(260, 85%, 32%) 100%);
+  --tile-super-color: hsl(0, 0%, 98%);
+}

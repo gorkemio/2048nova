@@ -1,0 +1,134 @@
+.tile {
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  padding: 6px;
+  /* Use translate3d for hardware acceleration */
+  transform: translate3d(calc(var(--col) * 100%), calc(var(--row) * 100%), 0);
+  transition: transform var(--transition-tile);
+  z-index: 10;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg); /* Matched to Board gridCell border-radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  user-select: none;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Animations - Polished for premium focal feel without excessive bounces */
+@keyframes spawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08); /* Reduced scaling from 1.15 to 1.08 for premium micro animation */
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.spawn .inner {
+  animation: spawn 150ms cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+.pop .inner {
+  animation: pop 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Font sizes based on value length */
+.size-1, .size-2 {
+  font-size: 32px;
+}
+
+.size-3 {
+  font-size: 26px;
+}
+
+.size-4 {
+  font-size: 22px;
+}
+
+.size-5 {
+  font-size: 18px;
+}
+
+/* Dynamic Tile Values Styles mapped to CSS Variables */
+.tile-2 {
+  background-color: var(--tile-2-bg);
+  color: var(--tile-2-color);
+}
+
+.tile-4 {
+  background-color: var(--tile-4-bg);
+  color: var(--tile-4-color);
+}
+
+.tile-8 {
+  background-color: var(--tile-8-bg);
+  color: var(--tile-8-color);
+}
+
+.tile-16 {
+  background-color: var(--tile-16-bg);
+  color: var(--tile-16-color);
+}
+
+.tile-32 {
+  background-color: var(--tile-32-bg);
+  color: var(--tile-32-color);
+}
+
+.tile-64 {
+  background-color: var(--tile-64-bg);
+  color: var(--tile-64-color);
+}
+
+.tile-128 {
+  background-color: var(--tile-128-bg);
+  color: var(--tile-128-color);
+}
+
+.tile-256 {
+  background-color: var(--tile-256-bg);
+  color: var(--tile-256-color);
+}
+
+.tile-512 {
+  background-color: var(--tile-512-bg);
+  color: var(--tile-512-color);
+}
+
+.tile-1024 {
+  background-color: var(--tile-1024-bg);
+  color: var(--tile-1024-color);
+}
+
+.tile-2048 {
+  background: var(--tile-2048-bg);
+  color: var(--tile-2048-color);
+}
+
+.tile-super {
+  background: var(--tile-super-bg);
+  color: var(--tile-super-color);
+}

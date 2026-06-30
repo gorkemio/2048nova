@@ -1,0 +1,92 @@
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10000;
+  max-width: 320px;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  animation: slideUp 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  color: var(--text-primary);
+}
+
+.message {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-normal), transform var(--transition-normal);
+  border: 1px solid transparent;
+}
+
+.reload {
+  background-color: var(--text-primary);
+  color: var(--bg-app);
+}
+
+.reload:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.reload:active {
+  transform: scale(0.97);
+}
+
+.later {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--border-color);
+}
+
+.later:hover {
+  background-color: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.later:active {
+  transform: scale(0.97);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 480px) {
+  .toast {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    width: auto;
+  }
+}

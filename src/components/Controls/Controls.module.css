@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px; /* Normalized padding */
+  border-radius: var(--radius-md);
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color var(--transition-normal), transform var(--transition-normal), opacity var(--transition-normal), border-color var(--transition-normal);
+}
+
+.btn:not(:disabled):hover {
+  background-color: var(--btn-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.97); /* Micro interaction for press */
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
